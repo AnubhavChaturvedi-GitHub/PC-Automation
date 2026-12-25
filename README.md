@@ -23,7 +23,7 @@ python3 scripts/pc.py doctor
   <img alt="Terminal: $ python3 scripts/pc.py battery / percent: 90 / state: charging / $ python3 scripts/pc.py app front / frontmost: Claude / $ python3 scripts/pc.py keys cmd+shift+t --dry-run / dry_run: True / applescript: tell application &quot;System Events&quot; to keystroke &quot;t&quot; using {command down, shift down} / $ python3 scripts/pc.py volume set 150 / error: volume must be 0-100" src=".github/readme/demo-phone.svg" width="100%">
 </picture>
 
-<sub>Real answers from a real Mac, 26 December 2026.</sub>
+<sub>Real answers from a Mac on 26 December 2026, shortened.</sub>
 
 ## See it before it happens
 
