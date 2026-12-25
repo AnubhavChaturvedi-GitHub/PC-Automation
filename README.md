@@ -1,82 +1,78 @@
-# PC-Automation: Give an AI Agent Real Hands on Your Mac
+<picture>
+  <source media="(min-width: 640px) and (prefers-color-scheme: dark)" srcset=".github/readme/banner-dark.svg">
+  <source media="(min-width: 640px) and (prefers-color-scheme: light)" srcset=".github/readme/banner-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/banner-dark-phone.svg">
+  <source media="(prefers-color-scheme: light)" srcset=".github/readme/banner-light-phone.svg">
+  <img alt="PC-Automation: Hands for your AI. One Python file that lets an AI agent, or you, control a Mac from the terminal." src=".github/readme/banner-light.svg" width="100%">
+</picture>
 
-> A stdlib-only Python CLI that lets any AI agent control macOS: volume, brightness, apps, browser tabs, media playback, screenshots, clipboard, notifications and hardware tests. No third party packages, no daemon, no interactive prompts.
+<img alt="macOS only" src=".github/readme/pill-macos-only.svg" height="26"> <img alt="Python 3.9+" src=".github/readme/pill-python-3-9.svg" height="26"> <img alt="Nothing to install" src=".github/readme/pill-nothing-to-install.svg" height="26"> <img alt="20 commands" src=".github/readme/pill-20-commands.svg" height="26">
 
-[![Python](https://img.shields.io/badge/Python-3.9+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![macOS](https://img.shields.io/badge/macOS-Supported-000000?style=for-the-badge&logo=apple&logoColor=white)](https://www.apple.com/macos/)
-[![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-success?style=for-the-badge)](scripts/pc.py)
-[![Stars](https://img.shields.io/github/stars/AnubhavChaturvedi-GitHub/PC-Automation?style=for-the-badge&color=yellow)](https://github.com/AnubhavChaturvedi-GitHub/PC-Automation/stargazers)
-
-## What it does
-
-Most desktop automation projects hardcode a list of phrases and guess at intent. This one does not. It exposes a clean, predictable verb catalog and lets the AI agent do the thinking. The agent decides *what* to do, this CLI is simply the hands that do it.
-
-Every command is a single subprocess call, returns structured output, and never blocks waiting for input, which is exactly what an autonomous agent needs.
-
-## Quick start
+## Start
 
 ```bash
+git clone --depth 1 https://github.com/AnubhavChaturvedi-GitHub/PC-Automation.git
+cd PC-Automation
 python3 scripts/pc.py doctor
-python3 scripts/pc.py volume set 40
-python3 scripts/pc.py app open Safari
-python3 scripts/pc.py youtube play "lo-fi beats"
-python3 scripts/pc.py browser new-tab
-python3 scripts/pc.py mic-test
 ```
 
-`doctor` is the one to run first. It reports which capabilities are available and which macOS permissions still need granting.
+`doctor` changes nothing. It tells you what works on your Mac and which permission is missing.
 
-## Features
+<picture>
+  <source media="(min-width: 640px)" srcset=".github/readme/demo.svg">
+  <img alt="Terminal: $ python3 scripts/pc.py battery / percent: 90 / state: charging / $ python3 scripts/pc.py app front / frontmost: Claude / $ python3 scripts/pc.py keys cmd+shift+t --dry-run / dry_run: True / applescript: tell application &quot;System Events&quot; to keystroke &quot;t&quot; using {command down, shift down} / $ python3 scripts/pc.py volume set 150 / error: volume must be 0-100" src=".github/readme/demo-phone.svg" width="100%">
+</picture>
 
-- **System state**: battery, volume, brightness, IP address, running apps
-- **App control**: launch and quit any application by name
-- **Web and media**: open URLs, search YouTube, play, pause, skip tracks
-- **Browser control**: new tabs, navigation, window management
-- **Capture**: screenshots and clipboard read/write
-- **Output**: system notifications and text to speech
-- **Hardware**: honest microphone and speaker tests that actually verify signal
+<sub>Real answers from a real Mac, 26 December 2026.</sub>
 
-The full verb catalog, permission setup and design notes live in [SKILL.md](SKILL.md).
+## See it before it happens
 
-## Install as a Claude Code skill
+Add `--dry-run` to any command that presses keys. The tool prints the exact AppleScript and presses nothing. So an agent can show you its hand first, and act after your yes.
+
+## How it works
+
+<picture>
+  <source media="(min-width: 640px) and (prefers-color-scheme: dark)" srcset=".github/readme/how-dark.svg">
+  <source media="(min-width: 640px) and (prefers-color-scheme: light)" srcset=".github/readme/how-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/how-dark-phone.svg">
+  <source media="(prefers-color-scheme: light)" srcset=".github/readme/how-light-phone.svg">
+  <img alt="How it works: 1. You ask: In words, to your agent. Or you type the command yourself. 2. One command: The agent picks one of 20 commands and runs it once. 3. The Mac acts: It calls what macOS already has: osascript, open, say, pmset. 4. A clear answer: Plain lines or JSON, and exit code 0, 1 or 2." src=".github/readme/how-light.svg" width="100%">
+</picture>
+
+## What it can do
+
+| Group | Commands |
+|:--|:--|
+| Look | `battery` · `ip` · `apps` · `doctor` |
+| Sound and screen | `volume` · `brightness` · `say` · `screenshot` |
+| Apps | `app open` · `app quit` · `app activate` · `app front` |
+| Browser | `web NAME` · `browser new-tab` and 19 more |
+| YouTube | `youtube play` · `yt captions` and 21 more |
+| Media | `media play-pause` · `media next` |
+| Keyboard | `keys cmd+shift+t` · `type "hello"` · `clipboard` |
+| Tests | `mic-test` · `speaker-test` |
+
+Every command with every option is in [SKILL.md](SKILL.md).
+
+## Use it with Claude Code
 
 ```bash
-git clone https://github.com/AnubhavChaturvedi-GitHub/PC-Automation.git ~/.claude/skills/pc-control
+git clone --depth 1 https://github.com/AnubhavChaturvedi-GitHub/PC-Automation.git ~/.claude/skills/pc-control
 ```
 
-Then invoke `/pc-control`, or just ask your agent to control the computer.
+Then type `/pc-control`, or just ask for what you want. Any agent that can run a terminal command can use it.
 
-## Permissions
+## Good to know
 
-macOS gates several of these behind privacy settings. Grant your terminal (or the agent host app) access under:
+- **It is powerful.** It can type, read the clipboard and take a screenshot. Give it only to an agent you watch.
+- **Keys need a permission.** System Settings > Privacy & Security > Accessibility. Screenshots need Screen Recording, the mic test needs Microphone.
+- **Keys go to the app in front.** Browser shortcuts follow Chrome.
+- **Brightness goes up and down only.** On the Mac I tested (macOS 27.3) an exact value can no longer be read or set.
+- `mic-test` needs `ffmpeg` (`brew install ffmpeg`). Everything else is plain Python.
+- `--depth 1` keeps the download small. The old history is large.
 
-- **System Settings > Privacy & Security > Accessibility** for keystrokes and window control
-- **System Settings > Privacy & Security > Screen Recording** for screenshots
-- **System Settings > Privacy & Security > Microphone** for mic tests
+There is no licence file yet. If you want to use the code in your own work, please ask in an issue.
 
-Run `doctor` after granting to confirm.
+---
 
-## Why v2 looks nothing like v1
-
-v1 was a console assistant with a hardcoded phrase brain. v2 deletes that brain entirely. Modern AI agents already handle intent far better than a keyword table ever could, so the correct division of labour is: agent thinks, skill acts. The result is smaller, faster, dependency free and far more reliable.
-
-## Requirements
-
-macOS. Python 3.9 or newer (ships with the OS). Nothing to `pip install`.
-
-## Contributing
-
-Issues and pull requests welcome. New verbs should stay stdlib only and non-interactive.
-
-## License
-
-See the repository license file.
-
-## Author
-
-**Anubhav Chaturvedi**, founder of [NetHyTech](https://www.youtube.com/@NetHyTech), a developer community of 30,000+ members.
-
-[![YouTube](https://img.shields.io/badge/YouTube-NetHyTech-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://www.youtube.com/@NetHyTech)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/anubhav-chaturvedi-/)
-
-If this project saved you time, a star on the repo helps other people find it.
+<sub>The disc on top is a row of still drawings and one line of CSS. <a href="https://github.com/AnubhavChaturvedi-GitHub">See how it moves</a>. Made by Anubhav Chaturvedi in Bengaluru, India · <a href="https://www.youtube.com/@NetHyTech">YouTube</a> · <a href="https://www.linkedin.com/in/anubhav-chaturvedi-/">LinkedIn</a></sub>
